@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'Mes données et nos références chantier restent-elles confidentielles ?',
-    a: "Oui. Hébergement chiffré chez Scaleway en région Paris, aucun transfert hors UE. Vos DCE, mémoires précédents et références ne sont jamais utilisés pour entraîner un modèle public. DPA signé avant tout échange de fichiers réels.",
+    a: "Oui. NDA signé avant tout échange de documents réels. Vos DCE, mémoires précédents et références ne sont jamais utilisés pour entraîner un modèle public. Sur demande, je peux travailler directement sur votre infrastructure, pour que rien ne quitte vos serveurs.",
   },
   {
     q: 'Vraiment livré en 48h, puis 2 heures par AO ?',
