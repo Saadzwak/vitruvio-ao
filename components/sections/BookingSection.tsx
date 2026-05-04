@@ -75,13 +75,13 @@ export function BookingSection() {
           </p>
           <h2 className="book-title text-display-lg font-medium tracking-tight text-balance mb-6">
             Réservez{' '}
-            <span className="font-serif italic">15 minutes.</span>
+            <span className="font-serif italic">20 minutes.</span>
           </h2>
           <p className="book-sub max-w-[58ch] mx-auto text-base md:text-lg text-muted leading-relaxed text-pretty">
             Vous me décrivez vos types d&apos;AO récurrents, vos références
-            chantier et vos contraintes. Je vous dis franchement si je peux
-            traiter votre prochain dossier en 48–72h, et combien de temps vos
-            équipes récupèrent à chaque AO suivant.
+            chantier et vos contraintes. Je vous dis franchement combien de
+            temps vos équipes vont récupérer à chaque dossier — et si on peut
+            multiplier vos réponses par 4 à 5.
           </p>
         </div>
 

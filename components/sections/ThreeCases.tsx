@@ -85,17 +85,17 @@ function CaseCardOQTF() {
         (context) => {
           const { isReduced } = context.conditions as { isReduced: boolean };
           if (isReduced) {
-            if (numRef.current) numRef.current.textContent = '4 h';
+            if (numRef.current) numRef.current.textContent = '2 h';
             gsap.set('.oqtf-page', { autoAlpha: 1, y: 0, scale: 1, rotate: 0 });
             return;
           }
 
-          // Counter from 5 jours (7200 min) → 4h (240 min)
+          // Counter from 5 jours (7200 min) → 2h (120 min)
           const obj = { v: 7200 };
           if (numRef.current) numRef.current.textContent = '5 jours';
 
           gsap.to(obj, {
-            v: 240,
+            v: 120,
             duration: 1.6,
             ease: 'power2.inOut',
             onUpdate: () => {
@@ -217,7 +217,7 @@ function CaseCardOQTF() {
           <div className="text-xl md:text-2xl font-medium tracking-tight break-words tabular-nums text-accent">
             <span ref={numRef}>5 jours</span>
           </div>
-          <div className="text-xs text-muted mt-1">première version exploitable</div>
+          <div className="text-xs text-muted mt-1">par AO en utilisation</div>
         </div>
       </div>
 
@@ -231,7 +231,7 @@ function CaseCardOQTF() {
         <p className="text-sm">
           <strong className="font-medium">Résultat :</strong>{' '}
           <span className="text-muted">
-            nombre d&apos;AO traités multiplié par 3, sans surcharge des équipes.
+            4 à 5 fois plus d&apos;AO traités, sans surcharge des équipes.
           </span>
         </p>
       </div>

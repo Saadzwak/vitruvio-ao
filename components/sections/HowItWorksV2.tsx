@@ -23,19 +23,19 @@ import { SECTION_IDS } from '@/lib/utils';
 const STEPS = [
   {
     n: '01',
-    label: 'On parle 15 minutes',
+    label: 'On parle 20 minutes',
     desc: "Vous me décrivez vos types d'AO récurrents et vos contraintes.",
     price: '0,00 €',
   },
   {
     n: '02',
-    label: 'Je traite votre prochain AO',
-    desc: 'Gratuitement, sur un dossier réel à venir. Sortie en 48 à 72 heures.',
+    label: 'Je construis · livré en 48h',
+    desc: "Gratuitement, sur un AO de votre choix. Une fois en place, chaque AO ressort en 2 heures.",
     price: '0,00 €',
   },
   {
     n: '03',
-    label: 'Vos équipes relisent',
+    label: 'Vos équipes testent',
     desc: "Pas de réécriture depuis zéro — juste de la relecture sur une première version qui ressemble déjà à du vous.",
     price: '0,00 €',
   },
@@ -83,7 +83,7 @@ export function HowItWorksV2() {
             gsap.set(['.rcp-line', '.rcp-stamp', '.huge-48-char', '.huge-grat-word'], {
               autoAlpha: 1, y: 0, scale: 1,
             });
-            if (counterRef.current) counterRef.current.textContent = '48:00:00';
+            if (counterRef.current) counterRef.current.textContent = '02:00:00';
             return;
           }
 
@@ -145,12 +145,12 @@ export function HowItWorksV2() {
             },
           });
 
-          // Compteur 72:00:00 → 48:00:00 — démarre quand le bloc est visible
+          // Compteur 05:00:00 → 02:00:00 — démarre quand le bloc est visible
           if (counterRef.current) {
-            const obj = { hours: 72, minutes: 0, seconds: 0 };
-            counterRef.current.textContent = '72:00:00';
+            const obj = { hours: 5, minutes: 0, seconds: 0 };
+            counterRef.current.textContent = '05:00:00';
             gsap.to(obj, {
-              hours: 48,
+              hours: 2,
               minutes: 0,
               seconds: 0,
               duration: 2.4,
@@ -325,10 +325,10 @@ export function HowItWorksV2() {
           ça vous fait gagner du temps réel.
         </p>
 
-        {/* Bloc 48h gratuitement — statement visuel après le ticket */}
+        {/* Bloc 2h gratuitement — statement visuel après le ticket */}
         <div className="huge-48-block mt-24 md:mt-36 lg:mt-44 text-center">
           <p className="text-[10px] md:text-xs tracking-[0.25em] uppercase text-muted mb-4 md:mb-6">
-            Délai de livraison standard
+            Délai par appel d&apos;offres
           </p>
 
           {/* "en" minuscule au-dessus du nombre */}
@@ -339,14 +339,13 @@ export function HowItWorksV2() {
             en
           </p>
 
-          {/* 48h ÉNORME */}
+          {/* 2h ÉNORME */}
           <h3
             className="font-serif italic leading-none tracking-tight mb-3 md:mb-4 select-none"
             style={{ fontSize: 'clamp(5.5rem, min(26vw, 28vh), 22rem)' }}
-            aria-label="48h, livrée gratuitement"
+            aria-label="2h, livrée gratuitement"
           >
-            <span className="huge-48-char inline-block">4</span>
-            <span className="huge-48-char inline-block">8</span>
+            <span className="huge-48-char inline-block">2</span>
             <span className="huge-48-char inline-block text-accent">h</span>
           </h3>
 
@@ -365,11 +364,11 @@ export function HowItWorksV2() {
               Compte à rebours réel
             </div>
             <div className="font-mono tabular-nums text-2xl md:text-3xl text-ink">
-              <span ref={counterRef}>48:00:00</span>
+              <span ref={counterRef}>02:00:00</span>
             </div>
             <div className="text-sm text-muted max-w-md mt-2 leading-relaxed">
-              Du moment où l&apos;on raccroche jusqu&apos;à la première version
-              dans votre boîte mail.
+              Outil livré gratuitement en 48 heures. Puis chaque AO ressort en
+              2 heures, du brief à la première version.
             </div>
           </div>
         </div>

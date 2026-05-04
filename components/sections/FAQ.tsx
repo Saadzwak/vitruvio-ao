@@ -8,15 +8,15 @@ import { SECTION_IDS } from '@/lib/utils';
 const FAQS = [
   {
     q: 'Combien ça coûte ?',
-    a: "Vous ne payez que si vous gardez le système. Le premier AO traité ensemble est gratuit. Le tarif suivant dépend du volume — à partir de quelques centaines d'euros par dossier, ou en forfait selon votre cadence. Devis fixe avant signature, jamais avant le diagnostic.",
+    a: "Vous ne payez que si vous gardez le système. Vos équipes testent gratuitement sur un AO de votre choix. Le tarif ensuite dépend du volume — à partir de quelques centaines d'euros par dossier, ou en forfait selon votre cadence. Devis fixe avant signature, jamais avant le diagnostic.",
   },
   {
     q: 'Mes données et nos références chantier restent-elles confidentielles ?',
     a: "Oui. Hébergement chiffré chez Scaleway en région Paris, aucun transfert hors UE. Vos DCE, mémoires précédents et références ne sont jamais utilisés pour entraîner un modèle public. DPA signé avant tout échange de fichiers réels.",
   },
   {
-    q: 'Vraiment une première version en 48 à 72h ?',
-    a: "Oui, pour le premier AO traité ensemble. Vous me transmettez le DCE et vos références, je vous livre une première version exploitable sous 48 à 72 heures. Pour le système permanent (automatisation continue), comptez 2 à 4 semaines de mise en place selon le volume.",
+    q: 'Vraiment livré en 48h, puis 2 heures par AO ?',
+    a: "Oui, deux durées différentes. La livraison de l'outil sur mesure prend 48 heures à partir du moment où je reçois votre AO test et vos références. Une fois l'outil installé chez vous, vos équipes traitent chaque AO en 2 heures — du DCE à la première version exploitable. Pour des configurations plus complexes (intégration à un logiciel métier), un délai supplémentaire est annoncé en amont.",
   },
 ];
 

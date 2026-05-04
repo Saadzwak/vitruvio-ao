@@ -100,7 +100,7 @@ export default async function Image() {
           }}
         >
           <div style={{ color: '#0A0A0A', fontWeight: 500 }}>Vitruvio AO</div>
-          <div>Diagnostic gratuit · 15 min</div>
+          <div>Diagnostic gratuit · 20 min</div>
         </div>
       </div>
     ),

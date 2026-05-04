@@ -162,14 +162,14 @@ export function Footer() {
             </div>
             <p className="text-sm text-ink/80 leading-relaxed mb-6">
               Vitruvio AO est un projet indépendant porté par Saad EL BABIDI,
-              basé à Lille. Un seul interlocuteur du diagnostic à la livraison.
+              basé à Lille.
             </p>
             <a
               href={`/#${SECTION_IDS.booking}`}
               className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent transition-colors group"
               data-cursor="grow"
             >
-              Diagnostic gratuit (15 min)
+              Diagnostic gratuit (20 min)
               <svg
                 width="14"
                 height="14"

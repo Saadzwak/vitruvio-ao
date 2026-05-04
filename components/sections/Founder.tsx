@@ -130,10 +130,10 @@ export function Founder() {
               </p>
               <p>
                 Ma règle est simple :{' '}
-                <span className="text-ink">je traite votre prochain AO gratuitement</span>,
-                vos équipes relisent au lieu de rédiger, vous payez si vous
-                décidez de garder le système. Si la sortie ne tient pas la
-                route, on se quitte sans frais.
+                <span className="text-ink">vos équipes testent gratuitement sur un AO de votre choix</span>.
+                Je vous livre l&apos;outil en 48 heures. Une fois en place, chaque
+                AO ressort en 2 heures et vous répondez à 4 à 5 fois plus de
+                dossiers. Vous payez uniquement si vous gardez.
               </p>
             </div>
 

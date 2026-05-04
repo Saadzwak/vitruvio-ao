@@ -330,10 +330,11 @@ export function HeroScrollVideo() {
               <HVHeadline />
             </h1>
 
-            <p className="hv-sub max-w-[48ch] text-base md:text-lg text-ink/75 leading-relaxed mb-5 md:mb-7 lg:mb-8 text-pretty">
-              Je traite votre prochain appel d&apos;offres gratuitement. Vos
-              équipes relisent au lieu de rédiger. Vous ne payez que si vous
-              décidez de garder le système.
+            <p className="hv-sub max-w-[54ch] text-base md:text-lg text-ink/75 leading-relaxed mb-5 md:mb-7 lg:mb-8 text-pretty">
+              Vos équipes testent gratuitement sur un AO de votre choix —
+              système livré en 48 heures, puis 2 heures par AO en utilisation.
+              Vous répondez à 4 à 5 fois plus de dossiers, sans recruter. Vous
+              payez uniquement si vous gardez.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-5 md:mb-7 lg:mb-8">
@@ -343,7 +344,7 @@ export function HeroScrollVideo() {
                   strength={0.35}
                   className="hv-cta h-14 px-8 rounded-full bg-ink text-bg text-base font-medium hover:bg-accent transition-colors group"
                 >
-                  <span>Diagnostic gratuit (15 min)</span>
+                  <span>Diagnostic gratuit (20 min)</span>
                   <svg
                     width="16"
                     height="16"
@@ -382,7 +383,7 @@ export function HeroScrollVideo() {
                 <Dot /> Livraison en 48h
               </span>
               <span className="hv-meta inline-flex items-center gap-2">
-                <Dot /> Vous ne payez que si vous gardez
+                <Dot /> 2h par AO en utilisation
               </span>
               <span className="hv-meta inline-flex items-center gap-2">
                 <Dot /> NDA standard
