@@ -1,21 +1,22 @@
-import { Hero } from '@/components/sections/Hero';
-import { Constat } from '@/components/sections/Constat';
-import { Solution } from '@/components/sections/Solution';
-import { PourQui } from '@/components/sections/PourQui';
-import { Modele } from '@/components/sections/Modele';
-import { Securite } from '@/components/sections/Securite';
+import { HeroScrollVideo as Hero } from '@/components/sections/HeroScrollVideo';
+import { ThreeCases } from '@/components/sections/ThreeCases';
+// Méthode V2 (ticket de caisse). Pour revenir à la timeline classique :
+//   import { HowItWorks } from '@/components/sections/HowItWorks';
+// puis remplacer <HowItWorksV2 /> par <HowItWorks /> ci-dessous.
+import { HowItWorksV2 as HowItWorks } from '@/components/sections/HowItWorksV2';
+import { Founder } from '@/components/sections/Founder';
 import { FAQ } from '@/components/sections/FAQ';
+import { BookingSection } from '@/components/sections/BookingSection';
 import { Footer } from '@/components/sections/Footer';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Constat />
-      <Solution />
-      <PourQui />
-      <Modele />
-      <Securite />
+      <ThreeCases />
+      <HowItWorks />
+      <Founder />
+      <BookingSection />
       <FAQ />
       <Footer />
     </>

@@ -1,96 +1,200 @@
 'use client';
 
-import { useState } from 'react';
-import { SectionShell } from '@/components/SectionShell';
+import { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap, ScrollTrigger, revealOnEnter } from '@/lib/gsap';
+import { SECTION_IDS } from '@/lib/utils';
 
 const FAQS = [
   {
-    q: 'Concrètement, vous remplacez nos chargés d\'études ?',
-    a: "Non. Le système produit une première version structurée du mémoire technique. Vos chargés d'études relisent, ajustent les passages spécifiques, valident. Ils passent de 5 jours d'écriture à quelques heures de relecture — leur expertise reste centrale, mais elle s'applique sur du contenu déjà mis en forme.",
+    q: 'Combien ça coûte ?',
+    a: "Vous ne payez que si vous gardez le système. Le premier AO traité ensemble est gratuit. Le tarif suivant dépend du volume — à partir de quelques centaines d'euros par dossier, ou en forfait selon votre cadence. Devis fixe avant signature, jamais avant le diagnostic.",
   },
   {
-    q: 'Combien d\'AO faut-il par an pour que ça soit pertinent ?',
-    a: "À partir d'une dizaine d'AO traités par an, l'investissement temps de la mise en place est rentabilisé sous 4 à 6 mois. En dessous, on en discute — il y a des cas où ça reste pertinent (gros AO ponctuels à enjeu fort), d'autres où ça ne l'est pas. Je le dis franchement en appel.",
+    q: 'Mes données et nos références chantier restent-elles confidentielles ?',
+    a: "Oui. Hébergement chiffré chez Scaleway en région Paris, aucun transfert hors UE. Vos DCE, mémoires précédents et références ne sont jamais utilisés pour entraîner un modèle public. DPA signé avant tout échange de fichiers réels.",
   },
   {
-    q: 'Combien de temps prend la mise en place ?',
-    a: "Le premier dossier traité ensemble sort en 48 à 72 heures après réception du DCE et de vos références. Si vous décidez de continuer, le système permanent est livré sous 2 à 4 semaines selon le volume de documents à ingérer.",
-  },
-  {
-    q: 'Et si la sortie ne ressemble pas à nos rédactions actuelles ?',
-    a: "Le système est calibré sur vos mémoires précédents — votre tonalité, votre structure, vos formules récurrentes. La première sortie n'est jamais à 100 % juste, mais elle est à 70-80 %. Le travail des deux premières missions sert justement à affiner.",
-  },
-  {
-    q: 'Vous travaillez seul ou en équipe ?',
-    a: "Seul. Vous traitez avec moi du diagnostic à la livraison, sans intermédiaire commercial. C'est un choix : il vaut mieux un interlocuteur unique qui maîtrise votre dossier qu'une chaîne de référents qui se passent le ticket.",
-  },
-  {
-    q: 'Que se passe-t-il si vous êtes indisponible ?',
-    a: "Toute la chaîne est documentée et archivée chez vous. En cas d'indisponibilité prolongée, vous récupérez les modèles, les prompts et la configuration — vos équipes ou un autre prestataire peuvent reprendre la main sans repartir de zéro.",
+    q: 'Vraiment une première version en 48 à 72h ?',
+    a: "Oui, pour le premier AO traité ensemble. Vous me transmettez le DCE et vos références, je vous livre une première version exploitable sous 48 à 72 heures. Pour le système permanent (automatisation continue), comptez 2 à 4 semaines de mise en place selon le volume.",
   },
 ];
 
 export function FAQ() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<number | null>(0);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          isReduced: '(prefers-reduced-motion: reduce)',
+          isOK: '(prefers-reduced-motion: no-preference)',
+        },
+        (context) => {
+          const { isReduced } = context.conditions as { isReduced: boolean };
+
+          if (isReduced) {
+            gsap.set(['.faq-eyebrow', '.faq-title', '.faq-item'], { autoAlpha: 1, y: 0 });
+            return;
+          }
+
+          revealOnEnter('.faq-eyebrow', { y: 16, autoAlpha: 0, duration: 0.6 });
+          revealOnEnter('.faq-title', { y: 24, autoAlpha: 0, duration: 0.8 });
+          revealOnEnter('.faq-item', {
+            y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.06,
+          });
+        },
+      );
+    },
+    { scope: sectionRef },
+  );
+
   return (
-    <SectionShell
-      id="faq"
-      numeral="VI"
-      eyebrow="Questions"
-      title={
-        <>
-          Ce que les autres dirigeants{' '}
-          <span className="font-serif italic text-ochre">m&apos;ont demandé.</span>
-        </>
-      }
+    <section
+      ref={sectionRef}
+      id={SECTION_IDS.faq}
+      className="relative py-20 md:py-32 lg:py-40 border-t border-line/60"
     >
-      <div className="max-w-3xl">
-        <FAQList />
+      <div className="container max-w-3xl">
+        <div className="mb-16 md:mb-20 text-center">
+          <p className="faq-eyebrow text-xs md:text-sm tracking-[0.15em] uppercase text-muted mb-6 inline-flex items-center gap-3">
+            <span className="inline-block w-6 h-px bg-ink/40" />
+            Questions
+            <span className="inline-block w-6 h-px bg-ink/40" />
+          </p>
+          <h2 className="faq-title text-display-lg font-medium tracking-tight text-balance">
+            Tout ce que vous{' '}
+            <span className="font-serif italic">vous demandez.</span>
+          </h2>
+        </div>
+
+        <div className="faq-list divide-y divide-line border-t border-b border-line">
+          {FAQS.map((item, i) => (
+            <FAQItem
+              key={item.q}
+              item={item}
+              isOpen={open === i}
+              onToggle={() => setOpen(open === i ? null : i)}
+            />
+          ))}
+        </div>
       </div>
-    </SectionShell>
+    </section>
   );
 }
 
-function FAQList() {
-  const [open, setOpen] = useState<number | null>(0);
+function FAQItem({
+  item,
+  isOpen,
+  onToggle,
+}: {
+  item: { q: string; a: string };
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  const answerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const chevronRef = useRef<SVGSVGElement>(null);
+
+  useGSAP(
+    () => {
+      const wrapper = answerRef.current;
+      const inner = innerRef.current;
+      const chevron = chevronRef.current;
+      if (!wrapper || !inner) return;
+
+      // Init: collapsed
+      gsap.set(wrapper, { height: isOpen ? 'auto' : 0 });
+
+      // Animate height transitions when isOpen flips
+      if (isOpen) {
+        gsap.set(wrapper, { height: 'auto' });
+        const target = wrapper.offsetHeight;
+        gsap.fromTo(
+          wrapper,
+          { height: 0 },
+          { height: target, duration: 0.45, ease: 'power3.out' },
+        );
+
+        // Stagger the words inside for a subtle reveal
+        const words = inner.querySelectorAll<HTMLElement>('.faq-word');
+        if (words.length) {
+          gsap.fromTo(
+            words,
+            { y: 8, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.3,
+              ease: 'power2.out',
+              stagger: 0.012,
+            },
+          );
+        }
+      } else {
+        gsap.to(wrapper, {
+          height: 0,
+          duration: 0.35,
+          ease: 'power3.inOut',
+        });
+      }
+
+      if (chevron) {
+        gsap.to(chevron, {
+          rotate: isOpen ? 180 : 0,
+          duration: 0.4,
+          ease: 'power3.inOut',
+        });
+      }
+
+      // Refresh ScrollTrigger after layout shift
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+      return () => window.clearTimeout(id);
+    },
+    { dependencies: [isOpen] },
+  );
 
   return (
-    <ul className="border-t border-line">
-      {FAQS.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <li key={item.q} className="reveal border-b border-line">
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : i)}
-              className="w-full flex items-start justify-between gap-6 py-6 md:py-8 text-left group"
-              aria-expanded={isOpen}
-            >
-              <h3 className="font-serif text-lg md:text-xl lg:text-2xl font-medium tracking-tight leading-tight pr-4 group-hover:text-ochre transition-colors">
-                {item.q}
-              </h3>
-              <span
-                className="font-serif italic text-ochre text-2xl md:text-3xl leading-none mt-1 transition-transform duration-300"
-                style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
-                aria-hidden="true"
-              >
-                +
-              </span>
-            </button>
-            <div
-              className="grid transition-[grid-template-rows] duration-300 ease-out"
-              style={{
-                gridTemplateRows: isOpen ? '1fr' : '0fr',
-              }}
-            >
-              <div className="overflow-hidden">
-                <p className="pb-7 md:pb-8 pr-10 text-base md:text-lg text-navy/75 leading-relaxed text-pretty">
-                  {item.a}
-                </p>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="faq-item">
+      <button
+        type="button"
+        onClick={onToggle}
+        className="w-full flex items-center justify-between gap-6 py-6 md:py-8 text-left group"
+        aria-expanded={isOpen}
+      >
+        <span className="text-lg md:text-xl font-medium tracking-tight pr-8 leading-snug group-hover:text-accent transition-colors">
+          {item.q}
+        </span>
+        <svg
+          ref={chevronRef}
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          className="shrink-0 text-muted group-hover:text-ink transition-colors"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 8l5 5 5-5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      <div ref={answerRef} className="overflow-hidden">
+        <div ref={innerRef} className="pb-7 md:pb-8 pr-8 text-base text-muted leading-relaxed text-pretty">
+          {item.a.split(' ').map((word, idx) => (
+            <span key={idx} className="faq-word inline-block mr-[0.25em]">
+              {word}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

@@ -5,57 +5,102 @@ export const alt = "Vitruvio AO — Automatisation des réponses aux appels d'of
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default async function OG() {
+export default async function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          width: '100%',
           height: '100%',
-          background: '#F5F1EA',
-          color: '#1B2A4E',
-          padding: '80px',
+          width: '100%',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          fontFamily: 'serif',
+          padding: 80,
+          background: '#FAFAF7',
+          backgroundImage:
+            'radial-gradient(120% 80% at 90% 10%, rgba(67, 56, 202, 0.10) 0%, transparent 60%)',
+          color: '#0A0A0A',
+          fontFamily: 'sans-serif',
         }}
       >
         <div
           style={{
-            fontSize: 24,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: '#6E6A60',
             display: 'flex',
             alignItems: 'center',
-            gap: 16,
+            gap: 14,
+            fontSize: 22,
+            color: '#525252',
+            letterSpacing: 3,
+            textTransform: 'uppercase',
           }}
         >
-          <span style={{ width: 48, height: 2, background: '#1B2A4E', opacity: 0.4 }} />
-          <span>Vitruvio AO · Hauts-de-France</span>
+          <div
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 999,
+              background: '#0A0A0A',
+              color: '#FAFAF7',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 18,
+              fontStyle: 'italic',
+              letterSpacing: 0,
+            }}
+          >
+            V
+          </div>
+          Vitruvio AO · Automatisation IA · Hauts-de-France
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 500, letterSpacing: '-0.025em', maxWidth: 1000 }}>
-            Répondez à <span style={{ fontStyle: 'italic', color: '#B8721F' }}>3× plus</span> d&apos;appels d&apos;offres,
-            sans mobiliser vos équipes pendant des jours.
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 30,
+            maxWidth: 1000,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 88,
+              fontWeight: 500,
+              lineHeight: 1.05,
+              letterSpacing: -2,
+              display: 'flex',
+              flexWrap: 'wrap',
+            }}
+          >
+            <span>Répondez à 3× plus d&apos;appels&nbsp;</span>
+            <span style={{ fontStyle: 'italic', color: '#4338CA' }}>
+              d&apos;offres.
+            </span>
+          </div>
+          <div
+            style={{
+              fontSize: 28,
+              color: '#525252',
+              maxWidth: 900,
+              lineHeight: 1.4,
+            }}
+          >
+            Premier dossier gratuit · livré en 48-72h · PME du BTP
+            Hauts-de-France.
           </div>
         </div>
 
         <div
           style={{
             display: 'flex',
+            alignItems: 'center',
             justifyContent: 'space-between',
-            alignItems: 'flex-end',
             fontSize: 22,
-            color: '#6E6A60',
+            color: '#525252',
           }}
         >
-          <span>Premier dossier traité gratuitement</span>
-          <span style={{ fontStyle: 'italic', color: '#B8721F', fontSize: 32 }}>
-            Vitruvio AO
-          </span>
+          <div style={{ color: '#0A0A0A', fontWeight: 500 }}>Vitruvio AO</div>
+          <div>Diagnostic gratuit · 15 min</div>
         </div>
       </div>
     ),

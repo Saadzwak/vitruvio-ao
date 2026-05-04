@@ -16,36 +16,46 @@ const config: Config = {
         xl: '6rem',
       },
       screens: {
-        '2xl': '1280px',
+        '2xl': '1320px',
       },
     },
     extend: {
       colors: {
-        // Palette éditoriale magazine — extraite du brief
-        ivory: '#F5F1EA',     // fond principal (papier)
-        navy: '#1B2A4E',       // encre principale
-        ochre: '#B8721F',      // accent éditorial (italiques, chiffres romains)
-        line: '#D8D2C5',       // séparateurs subtils
-        muted: '#6E6A60',      // texte secondaire
-        surface: '#FBF8F3',    // surface alternative (cards)
+        bg: 'hsl(var(--bg))',
+        ink: 'hsl(var(--ink))',
+        muted: 'hsl(var(--muted))',
+        accent: 'hsl(var(--accent))',
+        'accent-soft': 'hsl(var(--accent-soft))',
+        line: 'hsl(var(--line))',
+        surface: 'hsl(var(--surface))',
       },
       fontFamily: {
-        // Fraunces : serif éditorial (titres, italiques accents)
-        // DM Sans : sans-serif body (corps + UI)
-        // JetBrains Mono : labels techniques (eyebrows uppercase, numéros)
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
-        sans: ['var(--font-dmsans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(3.5rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
-        'display-lg': ['clamp(2.75rem, 6vw, 5.5rem)', { lineHeight: '0.98', letterSpacing: '-0.025em' }],
-        'display-md': ['clamp(2rem, 4.5vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-        'display-sm': ['clamp(1.5rem, 3vw, 2.25rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
+        'display-xl': ['clamp(3.5rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '-0.04em' }],
+        'display-lg': ['clamp(2.75rem, 6vw, 5.5rem)', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
+        'display-md': ['clamp(2rem, 4.5vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
+        'display-sm': ['clamp(1.5rem, 3vw, 2.25rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+      },
+      animation: {
+        'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+        'cursor-blink': 'cursor-blink 1s step-end infinite',
+      },
+      keyframes: {
+        'pulse-soft': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.6' },
+        },
+        'cursor-blink': {
+          '0%, 50%': { opacity: '1' },
+          '51%, 100%': { opacity: '0' },
+        },
       },
     },
   },
-  plugins: [],
+  plugins: [require('tailwindcss-animate')],
 };
 
 export default config;
